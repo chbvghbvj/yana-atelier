@@ -28,13 +28,13 @@ test('catalog category filters hide and show the correct dresses', async ({ page
 });
 
 
-test('Evelina MAXI opens its own two photos, not regular Evelina photos', async ({ page }) => {
+test('Cinderella MAXI opens its own two photos, not regular Evelina photos', async ({ page }) => {
   await page.goto('https://yanaatelier.com/dress.html?slug=Evelina-MAXI', { waitUntil: 'networkidle' });
 
-  await expect(page.locator('h1')).toHaveText('Evelina MAXI');
+  await expect(page.locator('h1')).toHaveText('Cinderella MAXI');
   const photos = page.locator('#galleryTrack .gallery-slide img');
   await expect(photos).toHaveCount(2);
-  await expect(photos.nth(0)).toHaveAttribute('src', /evelina[.]maxi1[.]png$/);
+  await expect(photos.nth(0)).toHaveAttribute('src', /evelina-maxi3[.]png$/);
   await expect(photos.nth(1)).toHaveAttribute('src', /evelina-maxi2[.]png$/);
   await expect.poll(() => photos.nth(0).evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await expect.poll(() => photos.nth(1).evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
