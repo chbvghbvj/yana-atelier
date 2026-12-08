@@ -26,9 +26,9 @@ jobs:
       - name: Wait for published catalog
         run: |
           for attempt in $(seq 1 30); do
-            if curl -fsS https://chbvghbvj.github.io/yana-atelier/ -o /tmp/site.html &&
+            if curl -fsS https://yanaatelier.com/ -o /tmp/site.html &&
                grep -q 'categoryFilter' /tmp/site.html &&
-               curl -fsS 'https://chbvghbvj.github.io/yana-atelier/dress.html?slug=siyana' -o /tmp/dress.html &&
+               curl -fsS 'https://yanaatelier.com/dress.html?slug=siyana' -o /tmp/dress.html &&
                grep -q 'galleryTrack' /tmp/dress.html; then
               echo "Published catalog and carousel are responding."
               exit 0
