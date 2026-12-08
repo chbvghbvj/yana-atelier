@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('catalog category filters hide and show the correct dresses', async ({ page }) => {
-  await page.goto('https://chbvghbvj.github.io/yana-atelier/', { waitUntil: 'networkidle' });
+  await page.goto('https://yanaatelier.com/', { waitUntil: 'networkidle' });
 
   const cards = page.locator('#dressGrid .product-card');
   const visibleCards = page.locator('#dressGrid .product-card:not(.filter-hidden)');
@@ -29,7 +29,7 @@ test('catalog category filters hide and show the correct dresses', async ({ page
 
 
 test('Evelina MAXI opens its own two photos, not regular Evelina photos', async ({ page }) => {
-  await page.goto('https://chbvghbvj.github.io/yana-atelier/dress.html?slug=Evelina-MAXI', { waitUntil: 'networkidle' });
+  await page.goto('https://yanaatelier.com/dress.html?slug=Evelina-MAXI', { waitUntil: 'networkidle' });
 
   await expect(page.locator('h1')).toHaveText('Evelina MAXI');
   const photos = page.locator('#galleryTrack .gallery-slide img');
@@ -42,7 +42,7 @@ test('Evelina MAXI opens its own two photos, not regular Evelina photos', async 
 
 test('dress photos use a horizontal carousel with working pagination dots', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('https://chbvghbvj.github.io/yana-atelier/dress.html?slug=siyana', { waitUntil: 'networkidle' });
+  await page.goto('https://yanaatelier.com/dress.html?slug=siyana', { waitUntil: 'networkidle' });
   const track = page.locator('#galleryTrack');
   const dots = page.locator('.gallery-dot');
   await expect(track.locator('.gallery-slide')).toHaveCount(3, { timeout: 15000 });
