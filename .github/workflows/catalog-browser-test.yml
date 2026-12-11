@@ -29,14 +29,16 @@ jobs:
             if curl -fsS https://yanaatelier.com/ -o /tmp/site.html &&
                grep -q 'categoryFilter' /tmp/site.html &&
                curl -fsS 'https://yanaatelier.com/dress.html?slug=siyana' -o /tmp/dress.html &&
-               grep -q 'galleryTrack' /tmp/dress.html; then
-              echo "Published catalog and carousel are responding."
+               grep -q 'galleryTrack' /tmp/dress.html &&
+               curl -fsS https://yanaatelier.com/content/catalog.json -o /tmp/published-catalog.json &&
+               cmp -s content/catalog.json /tmp/published-catalog.json; then
+              echo "Published catalog exactly matches the latest GitHub catalog; carousel is responding."
               exit 0
             fi
-            echo "Waiting for GitHub Pages catalog and carousel ($attempt/30)..."
+            echo "Waiting for GitHub Pages to publish the latest catalog and carousel ($attempt/30)..."
             sleep 10
           done
-          echo "Published catalog or carousel did not respond in time."
+          echo "Published catalog does not match the latest GitHub catalog, or the site is unavailable."
           exit 1
       - name: Run category filter test
         run: npx playwright test tests/catalog.spec.js --reporter=line
