@@ -69,7 +69,7 @@ a{color:inherit;text-decoration:none}
 <a class="hero-cta" href="#collection">Разгледай колекцията</a>
 </section>
 <section class="section" id="collection"><div class="section-head"><div><div class="eyebrow">Подбрани модели</div><h2>Колекция</h2></div><div class="section-note">Индивидуална изработка</div></div>
-<div class="category-filter" id="categoryFilter" aria-label="Категории рокли"><button type="button" data-category="all" aria-pressed="true">Всички рокли</button><button type="button" data-category="short" aria-pressed="false">Коктейлни рокли</button><button type="button" data-category="prom" aria-pressed="false">Официални рокли</button></div><div class="grid" id="dressGrid"><p class="section-note">Колекцията се зарежда…</p></div></section>
+<div class="category-filter" id="categoryFilter" aria-label="Категории рокли"><button type="button" data-category="all" aria-pressed="true">Всички рокли</button><button type="button" data-category="short" aria-pressed="false">Коктейлни рокли</button><button type="button" data-category="prom" aria-pressed="false">Официални рокли</button><button type="button" data-category="bridal" aria-pressed="false">Булчински рокли</button></div><div class="grid" id="dressGrid"><p class="section-note">Колекцията се зарежда…</p></div></section>
 <section class="section about" id="atelier"><div><div class="eyebrow">Yana Atelier · Plovdiv</div><h2>Създадена<br>за твоя момент.</h2></div><div><p>В Yana Atelier всяка рокля се изработва индивидуално — с внимание към пропорциите, материалите и детайлите. За абитуриентски бал, специална вечер или събитие, което заслужава нещо лично.</p><a class="cta" href="https://ig.me/m/yana.atelier.plovdiv">Запази час за консултация</a></div></section>
 </main><footer class="footer"><a class="brand" href="#top">Yana Atelier</a><span>Пловдив, България</span><a href="/privacy-policy.html">Политика за поверителност</a><a href="/terms.html">Общи условия</a><a href="/atelier-info.html">Информация за ателието и контакти</a><span>© 2026</span></footer>
 
@@ -91,7 +91,7 @@ a{color:inherit;text-decoration:none}
   const items=(data.dresses||[]).filter(d=>d.published!==false);
   grid.innerHTML=items.map(d=>{
    const category=String(d.category||'Вечерна рокля');
-   const categoryKey=/коктейл/i.test(category)?'short':'prom';
+   const categoryKey=/коктейл/i.test(category)?'short':/булчин/i.test(category)?'bridal':'prom';
    return '<a class="product-card" data-category="'+categoryKey+'" href="'+base+'dress.html?slug='+encodeURIComponent(d.slug)+'"><div class="product-image"><img src="'+asset(d.image)+'" alt="'+esc(d.name)+'" loading="lazy"></div><div class="product-info"><div><div class="product-name">'+esc(d.name)+'</div><div class="product-meta">'+esc(category)+' · По поръчка<br><span class="view-link">Разгледай модела ↗</span></div></div><div class="price">'+(Number(d.price)||0)+' €</div></div></a>';
   }).join('');
   const filter=document.getElementById('categoryFilter');
