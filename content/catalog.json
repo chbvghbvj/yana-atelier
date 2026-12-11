@@ -336,6 +336,21 @@
       "published": true,
       "featured": false,
       "relatedDressSlug": "Rouge-Couture"
+    },
+    {
+      "name": "Crystal Bridal",
+      "slug": "crystal-bridal",
+      "category": "Булчински рокли",
+      "price": 890,
+      "description": "",
+      "longDescription": "Комплект Crystal се състои от отделен корсет, дълги ръкави, чокер и пола по избор. Корсетът е богато декориран с кристали и фини блестящи детайли.\n\nПредлагат се два модела пола:\n- **Couture** – дълга елегантна пола с цепка.\n- **Balloon Mini** – обемна мини пола тип балон.\n\nПри поръчка е необходимо да изберете предпочитания модел пола, за да създадем визията, която най-добре отговаря на вашия стил.",
+      "image": "/media/crystal1.PNG",
+      "gallery": [
+        "/media/crystal2.PNG"
+      ],
+      "published": true,
+      "featured": false,
+      "relatedDressSlug": "Crystal-Couture"
     }
   ]
 }
